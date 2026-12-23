@@ -29,7 +29,8 @@ account:
   2fa:
     verificationTtl: 5m
     persistentTtl: 1h
-    signingKey: changemechangemechangemechangeme
+    signingPrivateKey: file:./keys/test.private.pem
+    signingPublicKey: file:./keys/test.public.pem
     encryptionKey: changemechangemechangemechangeme
 
   sessions:
@@ -63,12 +64,12 @@ connect:
       redirectUri: http://localhost:9009
   intent:
     ttl: 5m
-    signingKey: changemechangemechangemechangeme
-    encryptionKey: changemechangemechangemechangeme
+    signingPrivateKey: file:./keys/test.private.pem
+    signingPublicKey: file:./keys/test.public.pem
   authorisationCode:
     ttl: 5m
-    signingKey: changemechangemechangemechangeme
-    encryptionKey: changemechangemechangemechangeme
+    signingPrivateKey: file:./keys/test.private.pem
+    signingPublicKey: file:./keys/test.public.pem
   token:
     accessTokenLengthBytes: 128
     refreshTokenLengthBytes: 128

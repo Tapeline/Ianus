@@ -14,7 +14,8 @@ class JwtPersistentSecondFactorEngine(
 
     private val jwtEngine = JWTEngine(
         JwtPersistentSecondFactorClaimsSerialiser(),
-        twoFactorConfig.signingKey,
+        twoFactorConfig.signingPrivateKey,
+        twoFactorConfig.signingPublicKey,
         twoFactorConfig.encryptionKey,
     )
 

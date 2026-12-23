@@ -15,7 +15,8 @@ class JweTwoFactorVerificationEngine(
 
     private val jwtEngine = JWTEngine(
         JweTwoFactorKeyClaimsSerialiser(),
-        twoFactorConfig.signingKey,
+        twoFactorConfig.signingPrivateKey,
+        twoFactorConfig.signingPublicKey,
         twoFactorConfig.encryptionKey,
     )
 

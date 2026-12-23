@@ -13,8 +13,8 @@ class JwtAuthorisatonCodeEngine(
 
     private val jwtEngine = JWTEngine(
         JwtAuthorisationCodeClaimsSerialiser(),
-        authCodeConfig.signingKey,
-        authCodeConfig.encryptionKey,
+        authCodeConfig.signingPrivateKey,
+        authCodeConfig.signingPublicKey,
     )
 
     override fun createAuthorisationCode(claims: AuthorisationCodeClaims) =

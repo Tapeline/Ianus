@@ -13,8 +13,8 @@ class JwtIntentEngine(
 
     private val jwtEngine = JWTEngine(
         JwtIntentClaimsSerialiser(),
-        intentConfig.signingKey,
-        intentConfig.encryptionKey,
+        intentConfig.signingPrivateKey,
+        intentConfig.signingPublicKey,
     )
 
     override fun createIntentToken(intent: Intent) =
