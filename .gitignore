@@ -54,3 +54,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### OIDC test client ###
+oidc-client/node_modules/

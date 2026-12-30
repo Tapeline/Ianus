@@ -28,7 +28,8 @@
             ).then(
                 ifOkOrDisplayError((status, data) => {
                     if (status === 200 || status === 201) {
-                        window.location.href = "/my"
+                        var params = new URLSearchParams(window.location.search);
+                        window.location.href = params.get("returnTo") || "/my";
                     }
                 }, "#error-container")
             ).catch(

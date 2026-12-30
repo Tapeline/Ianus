@@ -1,0 +1,9 @@
+.git
+.idea
+**/build
+!ianus-start/build/libs/ianus-start.jar
+**/.gradle
+docs
+oidc-client
+testpost.html
+*.md

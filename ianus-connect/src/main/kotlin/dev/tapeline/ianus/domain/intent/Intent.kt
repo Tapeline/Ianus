@@ -11,6 +11,7 @@ data class Intent(
     val includeUserInfo: Boolean,
     val redirectUri: URI,
     val state: String?,
+    val nonce: String?,
     val issuedAt: Instant,
     val expiresAt: Instant,
 )

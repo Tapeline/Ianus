@@ -1,6 +1,11 @@
 package dev.tapeline.ianus.presentation
 
+import dev.tapeline.ianus.application.exceptions.AppMisconfiguredException
+import dev.tapeline.ianus.application.exceptions.AppNotFoundException
+import dev.tapeline.ianus.application.exceptions.AppUnauthenticatedException
 import dev.tapeline.ianus.application.exceptions.EmailNotSetUpException
+import dev.tapeline.ianus.application.exceptions.ExpiredAuthorisationCodeException
+import dev.tapeline.ianus.application.exceptions.ExpiredIntentException
 import dev.tapeline.ianus.application.exceptions.InsecurePasswordException
 import dev.tapeline.ianus.application.exceptions.Invalid2FACodeException
 import dev.tapeline.ianus.application.exceptions.InvalidCredentialsException
@@ -36,11 +41,17 @@ class RestExceptionMapping {
         is SecondFactorNotPresentException,
         is TwoFactorVerificationException -> 401
 
-        is EmailNotSetUpException,
-        is UserAlreadyExistsException -> 409
+        is AppUnauthenticatedException -> 401
 
+        is AppNotFoundException,
+        is AppMisconfiguredException,
+        is ExpiredIntentException,
+        is ExpiredAuthorisationCodeException,
         is CannotDeserialiseTokenException,
         is InsecurePasswordException -> 400
+
+        is EmailNotSetUpException,
+        is UserAlreadyExistsException -> 409
 
         else -> 500
     }

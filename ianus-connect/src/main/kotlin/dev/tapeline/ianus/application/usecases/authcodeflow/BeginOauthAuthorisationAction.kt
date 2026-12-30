@@ -23,7 +23,8 @@ data class BeginOauthAuthorisationDTO(
     val scopes: Set<Scope>,
     val includeUserInfo: Boolean,
     val redirectUri: URI,
-    val state: String?
+    val state: String?,
+    val nonce: String?,
 )
 
 data class BeginOauthAuthorisationResult(
@@ -55,6 +56,7 @@ class BeginOauthAuthorisationAction(
                     dto.includeUserInfo,
                     dto.redirectUri,
                     dto.state,
+                    dto.nonce,
                     now,
                     now + intentConfig.ttl
                 )),

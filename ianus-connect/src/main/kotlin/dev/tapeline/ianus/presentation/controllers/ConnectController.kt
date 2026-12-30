@@ -19,11 +19,11 @@ class ConnectController(
 
     override fun postApiV1ConnectAuthorize(body: @Valid @NotNull AuthoriseRequest): ResponseEntity<Void>? {
         val result = consentAuthorisationActionActionProvider.getObject()(IntentToken(body.intent))
+        val builder = UriComponentsBuilder.fromUri(result.redirectUri)
+            .queryParam("code", result.authCode.value)
+        result.state?.let { builder.queryParam("state", it) }
         return ResponseEntity<Void>.status(HttpStatus.FOUND)
-            .location(UriComponentsBuilder.fromUri(result.redirectUri)
-                .queryParam("code", result.authCode.value)
-                .build()
-                .toUri())
+            .location(builder.build().toUri())
             .build()
     }
 

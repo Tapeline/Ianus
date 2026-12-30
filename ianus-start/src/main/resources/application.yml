@@ -62,6 +62,12 @@ connect:
       scopes:
         - openid
       redirectUri: http://localhost:9009
+    - id: dockerclient
+      name: Docker OIDC test client
+      secret: $argon2id$v=19$m=60000,t=10,p=1$7ckGMfZ1/EhArzu2CITZ0w$Cz+uPCy1BVPF0WVFhHxSN6U4guTKYkB75Ei+kJKtPU0
+      scopes:
+        - openid
+      redirectUri: http://localhost:9009/callback
   intent:
     ttl: 5m
     signingPrivateKey: file:./keys/test.private.pem
@@ -74,6 +80,7 @@ connect:
     accessTokenLengthBytes: 128
     refreshTokenLengthBytes: 128
     accessTokenTtl: 24h
+    idTokenTtl: 1h
 
 logging:
   level:

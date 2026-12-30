@@ -27,18 +27,23 @@ extendScripts = @`
             var params = new URLSearchParams(window.location.search);
             e.preventDefault()
             makeBtnLoading($("#accept-btn"))
-            callPostApi(
-                "/api/v1/connect/authorize",
-                {intent: params.get("intent")}
-            ).then(
-                ifOkOrDisplayError((status, data) => {
-                    if (status === 200) {
-                        window.location.href = "/entrypoint/login/challenge";
-                    } else if (status === 201) {
-                        window.location.href = "/my"
-                    }
-                }, "#error-container")
-            ).catch(
+            fetch("/api/v1/connect/authorize", {
+                method: "POST",
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({intent: params.get("intent")}),
+                redirect: 'manual'
+            }).then((resp) => {
+                if (resp.type === 'opaqueredirect') {
+                    window.location.href = resp.url;
+                    return;
+                }
+                resp.json().then(data => {
+                    var errorContainer = $("#error-container");
+                    errorContainer.text(data.message || 'Failed');
+                    errorContainer.show();
+                })
+            }).catch(
                 displayExcAt("#error-container")
             ).finally(() => unmakeBtnLoading($("#accept-btn")))
         })

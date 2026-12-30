@@ -32,10 +32,14 @@
                 {username: username, password: password}
             ).then(
                 ifOkOrDisplayError((status, data) => {
+                    var params = new URLSearchParams(window.location.search);
+                    var returnTo = params.get("returnTo");
                     if (status === 200) {
-                        window.location.href = "/entrypoint/login/challenge";
+                        window.location.href = returnTo
+                            ? "/entrypoint/login/challenge?returnTo=" + encodeURIComponent(returnTo)
+                            : "/entrypoint/login/challenge";
                     } else if (status === 201) {
-                        window.location.href = "/my"
+                        window.location.href = returnTo || "/my";
                     }
                 }, "#error-container")
             ).catch(

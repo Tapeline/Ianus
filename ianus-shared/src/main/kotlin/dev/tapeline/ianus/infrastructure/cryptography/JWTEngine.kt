@@ -21,13 +21,19 @@ class JWTEngine<ClaimsT>(
     private val signingAlgorithm: JWSAlgorithm = RS_TOKEN_SIGNING_ALGORITHM,
     private val encryptionAlgorithm: JWEAlgorithm = ENCRYPTION_ALGORITHM,
     private val encryptionMethod: EncryptionMethod = ENCRYPTION_MODE,
+    private val keyId: String? = null,
 ) {
     private val encryptionKeyByteArray = encryptionKey.toByteArray()
+
+    private fun jwsHeader() =
+        JWSHeader.Builder(signingAlgorithm)
+            .keyID(keyId)
+            .build()
 
     fun createEncryptedToken(claims: ClaimsT): String {
         val claims = serialiser.serialiseClaims(claims)
 
-        val signedJWT = SignedJWT(JWSHeader(signingAlgorithm), claims)
+        val signedJWT = SignedJWT(jwsHeader(), claims)
         signedJWT.sign(RSASSASigner(signingPrivateKey))
 
         val jwe = JWEObject(JWEHeader(encryptionAlgorithm, encryptionMethod), Payload(signedJWT))
@@ -59,7 +65,7 @@ class JWTEngine<ClaimsT>(
     fun createOpenToken(claims: ClaimsT): String {
         val claims = serialiser.serialiseClaims(claims)
 
-        val signedJWT = SignedJWT(JWSHeader(signingAlgorithm), claims)
+        val signedJWT = SignedJWT(jwsHeader(), claims)
         signedJWT.sign(RSASSASigner(signingPrivateKey))
 
         return signedJWT.serialize()

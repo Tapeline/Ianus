@@ -10,6 +10,7 @@ data class AuthorisationCodeClaims(
     val scopes: Set<Scope>,
     val includeUserInfo: Boolean,
     val userId: UserId,
+    val nonce: String?,
     val issuedAt: Instant,
     val expiresAt: Instant,
 )

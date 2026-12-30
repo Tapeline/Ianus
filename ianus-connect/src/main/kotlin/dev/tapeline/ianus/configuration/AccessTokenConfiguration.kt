@@ -8,4 +8,5 @@ data class AccessTokenConfiguration(
     val accessTokenLengthBytes: Int,
     val refreshTokenLengthBytes: Int,
     val accessTokenTtl: Duration,
+    val idTokenTtl: Duration,
 )

@@ -18,6 +18,7 @@ import java.net.URI
 data class ConsentAuthorisationResult(
     val authCode: AuthorisationCode,
     val redirectUri: URI,
+    val state: String?,
 )
 
 @Component
@@ -43,11 +44,13 @@ class ConsentAuthorisationAction(
                                 scopes = intent.scopes,
                                 includeUserInfo = intent.includeUserInfo,
                                 userId = user.id,
+                                nonce = intent.nonce,
                                 issuedAt = now,
                                 expiresAt = now + authorisationCodeConfig.ttl
                             )
                         ),
-                        intent.redirectUri
+                        intent.redirectUri,
+                        intent.state
                     )
                 }
             }

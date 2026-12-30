@@ -12,6 +12,7 @@ private const val SCOPES_CLAIM = "sc"
 private const val INCLUDE_USER_INFO_CLAIM = "u"
 private const val REDIRECT_URI_CLAIM = "r"
 private const val STATE_CLAIM = "st"
+private const val NONCE_CLAIM = "n"
 
 class JwtIntentClaimsSerialiser : ClaimsSerialiser<Intent> {
 
@@ -24,6 +25,7 @@ class JwtIntentClaimsSerialiser : ClaimsSerialiser<Intent> {
             .claim(INCLUDE_USER_INFO_CLAIM, claims.includeUserInfo)
             .claim(REDIRECT_URI_CLAIM, claims.redirectUri.toString())
             .claim(STATE_CLAIM, claims.state)
+            .claim(NONCE_CLAIM, claims.nonce)
             .build()
 
     override fun deserialiseClaims(claims: JWTClaimsSet) =
@@ -34,6 +36,7 @@ class JwtIntentClaimsSerialiser : ClaimsSerialiser<Intent> {
                 claims.getBooleanClaim(INCLUDE_USER_INFO_CLAIM),
                 URI.create(claims.getStringClaim(REDIRECT_URI_CLAIM)),
                 claims.getStringClaim(STATE_CLAIM),
+                claims.getStringClaim(NONCE_CLAIM),
                 claims.issueTime.toInstant(),
                 claims.expirationTime.toInstant(),
             )

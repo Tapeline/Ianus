@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dbaas
+      POSTGRES_PASSWORD: dbaas
+      POSTGRES_DB: ianus
+    ports:
+      - "5432:5432"
+    volumes:
+      - ianus-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dbaas -d ianus"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  ianus:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ianus
+      SPRING_DATASOURCE_USERNAME: dbaas
+      SPRING_DATASOURCE_PASSWORD: dbaas
+      APP_DB_JDBCURL: jdbc:postgresql://postgres:5432/ianus
+      APP_DB_USERNAME: dbaas
+      APP_DB_PASSWORD: dbaas
+      ISSUER_ISSUER: http://localhost:8080
+      APP_MAIL_BACKEND: logfile
+      APP_MAIL_CONFIG_FILENAME: /tmp/mail.log
+    ports:
+      - "8080:8080"
+
+  oidc-client:
+    build: ./oidc-client
+    depends_on:
+      - ianus
+    environment:
+      ISSUER_URL: http://localhost:8080
+      PORT: 9009
+    ports:
+      - "9009:9009"
+    # Let the container reach Ianus through the host-published port,
+    # so the discovery document can advertise http://localhost:8080
+    # (reachable both from the browser and from inside the container).
+    extra_hosts:
+      - "localhost:host-gateway"
+
+volumes:
+  ianus-db:
